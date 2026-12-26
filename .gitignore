@@ -1,4 +1,5 @@
 runtimes/python/janus/janus_events.jsonl
+/.janus-demo/
 __pycache__/
 *.pyc
 .DS_Store

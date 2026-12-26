@@ -1,21 +1,7 @@
 # Protocol 02 — Human Gate
 
-**Status:** stub  
-**Ref:** https://framework.janusgovernance.org/protocol/human-gate-rules
+[Framework v0.2.0 guidance](https://github.com/Janus-Governance/janus-framework-stack/blob/janus-framework-v0.2.0/protocol/human-gate-rules.md)
 
----
+Certain decisions require explicit human accountability. Obtain the prior act from a human authority whose actor reference and competence resolve under the applicable profile. An authorized Audit Writer incorporates the `HUMAN_DECISION` in `AUDIT_LOG` using resolvable prior object references. See [Core §4](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md#4-invariants).
 
-## Principle
-
-Certain decisions require explicit human authorization before the system proceeds.  
-No autonomous bypass is permitted.
-
-## Required events
-
-- `HUMAN_DECISION` — records decision, rationale, and timestamp
-
-## Stub implementation
-
-```python
-janus.human_decision(decision="proceed", rationale="evidence confirmed")
-```
+The [second quickstart case](../runtimes/python/README.md) includes a simulated decision row. Use `janus.human_decision()` only for demo data.

@@ -2,25 +2,28 @@
 
 [![Use this template](https://img.shields.io/badge/Use_this_template-2ea44f?style=for-the-badge)](../../generate)
 
-A minimal, runnable starting point for Janus-governed workspaces.
-Clone it, run it, produce evidence. No external dependencies.
+A minimal starting point for Janus-governed workspaces. The Python quickstart uses the standard library.
 
-→ Framework: https://framework.janusgovernance.org
-→ Core: https://github.com/Janus-Governance/janus-governance-core
+## Versioned references
 
----
+| Role | Source |
+| --- | --- |
+| Normative governance specification | [Core Lite v0.2 Stable](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md) · [`janus-core-lite-v0.2.0`](https://github.com/Janus-Governance/janus-governance-core/releases/tag/janus-core-lite-v0.2.0) |
+| Implementation guidance and examples | [Janus Framework v0.2.0](https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0) · [Runtime guide](https://github.com/Janus-Governance/janus-framework-stack/blob/janus-framework-v0.2.0/docs/runtime-model.md) |
 
-## Quick Start
+Core governs semantics. Framework guidance, the Template and its demos have an illustrative or operational scope.
+
+## Quickstart
+
+Use this template on GitHub and clone the generated repository, or clone the template directly.
 
 ```sh
-git clone https://github.com/Janus-Governance/janus-workspace-template
+git clone https://github.com/Janus-Governance/janus-workspace-template.git
 cd janus-workspace-template
 python3 runtimes/python/run.py
 ```
 
-Expected output:
-
-```
+```text
 [CASE 1 — Happy path]
 E+: ['step_a']
 E-: []
@@ -28,70 +31,23 @@ E-: []
 [CASE 2 — Governance gap]
 E+: []
 E-: ['step_b']
-OMISSION_DETECTED written to audit log.
-
-HUMAN_DECISION recorded.
-Evidence file: runtimes/python/janus/janus_events.jsonl
+Simulated OMISSION_DETECTED written to demo JSONL.
+Simulated HUMAN_DECISION written to demo JSONL.
+Demo files: .janus-demo/run-<id>
 ```
 
-Then inspect the evidence:
+The demo prints its run directory. Open `case-1.jsonl` and `case-2.jsonl` there to inspect the example rows. Each invocation creates a new directory and keeps earlier runs. The label `<id>` denotes the generated part of the directory name.
 
-```sh
-cat runtimes/python/janus/janus_events.jsonl
-```
+## What the demo shows
 
-Each line is a governance event. The file is append-only.
+- Case 1 records an expected trace and displays `step_a` under `E+`.
+- Case 2 leaves an expected trace missing and appends simulated omission and decision rows.
+- All JSONL rows carry `"simulated": true`. The display labels `E+` and `E-` summarize names in the demo. Verified evidence follows [Core §5](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md#5-evidence-model). Actual decisions require accountable human authority and an authorized Audit Writer under [Core §§3–4](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md#4-invariants).
 
----
-
-## What this demonstrates
-
-**Case 1 — Happy path:** an expected event occurs, evidence is confirmed (E+).
-
-**Case 2 — Governance gap:** an expected event does NOT occur. Janus surfaces this as an omission (E−) and writes an `OMISSION_DETECTED` event to the audit log. A human decision is required to proceed.
-
-This is the core of what Janus does: it makes the gap between what should have happened and what actually happened observable and auditable.
-
----
-
-## Structure
-
-```
-janus-workspace-template/
-├── CONTEXT_FOR_AI.md    ← governance context for AI agents
-├── dev/                 ← active development work
-├── core/                ← references to Janus Core (read-only)
-├── runtimes/
-│   └── python/          ← minimal Python runtime + SDK stub
-│       ├── run.py       ← executable entrypoint
-│       └── janus/       ← SDK (no external dependencies)
-├── protocol/            ← 8 protocol stubs
-├── rfcs/                ← local RFC drafts
-└── observability/       ← monitoring stub
-```
-
----
+See the [Python demo guide](runtimes/python/README.md) for file layout and scope.
 
 ## Adapt to your workflow
 
-1. Edit `CONTEXT_FOR_AI.md` with your project identity and scope
-2. Replace `step_a` / `step_b` in `run.py` with your actual workflow steps
-3. Add your governed logic in `dev/`
-4. Use `janus.human_decision()` wherever a human must authorize an action
-
----
-
-## Protocol reference
-
-| # | Protocol |
-|---|---|
-| 01 | [Evidence-First](protocol/01-evidence-first.md) |
-| 02 | [Human Gate](protocol/02-human-gate.md) |
-| 03 | [Omission Response](protocol/03-omission-response.md) |
-| 04 | [Prompt Governance](protocol/04-prompt-governance.md) |
-| 05 | [Duplicate Prompt Guard](protocol/05-duplicate-prompt-guard.md) |
-| 06 | [Core Protection](protocol/06-core-protection.md) |
-| 07 | [Runtime Intervention](protocol/07-runtime-intervention.md) |
-| 08 | [Audit Log Model](protocol/08-audit-log-model.md) |
-
-Full definitions: https://framework.janusgovernance.org/protocol/
+1. Fill in [CONTEXT_FOR_AI.md](CONTEXT_FOR_AI.md) with your project identity, scope and applicable profile.
+2. Put your project logic in [dev/](dev/). Use a separate integration for the project's systems of record and Audit Writer.
+3. Use the local [protocol notes](protocol/README.md) alongside the pinned Framework guidance. Run the Python demo to explore the example flow.

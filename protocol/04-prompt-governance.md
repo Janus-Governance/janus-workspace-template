@@ -1,21 +1,7 @@
 # Protocol 04 — Prompt Governance
 
-**Status:** stub  
-**Ref:** https://framework.janusgovernance.org/protocol/prompt-governance
+[Framework v0.2.0 guidance](https://github.com/Janus-Governance/janus-framework-stack/blob/janus-framework-v0.2.0/protocol/prompt-governance.md)
 
----
+Treat operational prompts as governed artifacts. Include a stable prompt ID, scope, allowed actions and an exact return contract. Preserve the instruction and its execution record together.
 
-## Principle
-
-Prompts sent to AI systems are governed artifacts.  
-They carry an ID, intent declaration, and expected output specification.
-
-## Required fields
-
-- `PROMPT_ID` — unique identifier  
-- declared intent  
-- expected output type
-
-## Stub
-
-Adopt naming convention: `PROMPT_ID: <NAMESPACE>-<TOPIC>-<VERSION>`
+Example ID format `PROMPT_ID: <NAMESPACE>-<TOPIC>-<VERSION>`.

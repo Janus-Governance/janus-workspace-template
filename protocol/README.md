@@ -1,7 +1,6 @@
-# Janus Protocol Stubs
+# Janus protocol notes
 
-These are minimal stub files for the 8 Janus protocols.
-Each links to the canonical definition at https://framework.janusgovernance.org
+These workspace notes reference the [Framework v0.2.0 protocol directory](https://github.com/Janus-Governance/janus-framework-stack/blob/janus-framework-v0.2.0/protocol/README.md). [Core Lite v0.2 Stable](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md) governs semantics and takes precedence if guidance diverges.
 
 | # | Protocol | File |
 |---|---|---|
@@ -13,5 +12,3 @@ Each links to the canonical definition at https://framework.janusgovernance.org
 | 06 | Core Protection | [06-core-protection.md](06-core-protection.md) |
 | 07 | Runtime Intervention | [07-runtime-intervention.md](07-runtime-intervention.md) |
 | 08 | Audit Log Model | [08-audit-log-model.md](08-audit-log-model.md) |
-
-Full protocol definitions: https://framework.janusgovernance.org/protocol/

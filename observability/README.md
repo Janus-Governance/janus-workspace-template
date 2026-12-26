@@ -1,17 +1,5 @@
-# observability/
+# Workspace observability
 
-Observability stub for this workspace.
+Place dashboard, log viewer or monitoring configuration here. [Framework v0.2.0 observability](https://github.com/Janus-Governance/janus-framework-stack/blob/janus-framework-v0.2.0/observability/README.md) describes the reference tooling.
 
-Full observability stack: https://framework.janusgovernance.org
-
----
-
-Place runtime dashboards, log viewers, or monitoring configs here.
-
-Minimum viable observability: read the append-only log directly.
-
-```sh
-cat runtimes/python/janus/janus_events.jsonl
-```
-
-Each line is a governance event in JSON format.
+To inspect the quickstart, open `case-1.jsonl` or `case-2.jsonl` from the directory printed by [the Python demo](../runtimes/python/README.md). Each line is a simulated JSON record. Keep actual systems of record separate from those example files.

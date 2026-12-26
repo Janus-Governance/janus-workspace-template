@@ -1,15 +1,5 @@
 # Protocol 07 — Runtime Intervention
 
-**Status:** stub  
-**Ref:** https://framework.janusgovernance.org/protocol/runtime-intervention-rules
+[Framework v0.2.0 guidance](https://github.com/Janus-Governance/janus-framework-stack/blob/janus-framework-v0.2.0/protocol/runtime-intervention-rules.md)
 
----
-
-## Principle
-
-When a runtime detects a governance violation, it must stop and surface evidence.  
-It must not silently continue or self-correct without human authorization.
-
-## Required events
-
-- `INTERVENTION` — records what was detected and why execution was halted
+When intervention is needed, report the finding and preserve the associated evidence. Follow the project's intervention scope and authorization. Limit cleanup to authorized generated artifacts and retain the history of actual governance records.
