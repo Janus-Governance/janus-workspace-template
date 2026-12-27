@@ -1,76 +1,42 @@
-# CONTEXT_FOR_AI.md
+# Workspace context for AI agents
 
-This file provides governance context for AI agents operating inside this workspace.
-It follows the Janus evidence-first protocol.
+This file provides governance context for AI-assisted work in this workspace. Fill in the project fields and identify the applicable profile before handling actual governance records.
 
-→ Framework: https://framework.janusgovernance.org
-→ Core: https://github.com/Janus-Governance/janus-governance-core
+- Normative specification is [Core Lite v0.2 Stable](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md), tag `janus-core-lite-v0.2.0`.
+- Operational guidance is [Janus Framework v0.2.0](https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0), tag `janus-framework-v0.2.0`. The [workspace protocol index](protocol/README.md) links directly to each upstream reference.
 
----
+## 1. Workspace identity
 
-## 1. Workspace Identity
+| Field | Value |
+| --- | --- |
+| Project | [project name] |
+| Accountable human authority | [person or role and scope] |
+| Purpose | [what this workspace governs] |
+| Applicable profile | [versioned policy or profile] |
+| Governed since | [date] |
 
-**Project:**         [your project name]
-**Owner:**           [your name / org]
-**Purpose:**         [one line — what this workspace governs]
-**Governed since:**  [date]
+## 2. Protocol notes
 
----
+Use the [eight local notes](protocol/README.md) as starting guidance. If sources diverge, apply Core precedence, record the divergence and preserve the revision history.
 
-## 2. Janus Protocol in Effect
+## 3. Operating rules for agents
 
-This workspace operates under the following protocols:
+1. Collect traceable evidence and report the scope and preflight before proposing changes.
+2. Act within the explicit authorization for the requested operation.
+3. When an outcome requires explicit human accountability, obtain the prior act from the accountable human authority. The applicable profile resolves the actor and competence. An authorized Audit Writer incorporates the decision in `AUDIT_LOG`. If that writer is unavailable, report incorporation as pending.
+4. Treat an unmatched expectation as a finding to investigate. Apply [Core §5](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md#5-evidence-model) before asserting verified absence and [Core §6](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md#6-omission-detection) before recording a canonical `OMISSION_DETECTED`.
+5. Treat the Python helpers and their decision rows as simulations. Use separate storage and the applicable governance profile for actual records.
 
-| # | Protocol | Status |
-|---|---|---|
-| 01 | Evidence-First | active |
-| 02 | Human Gate | active |
-| 03 | Omission Response | active |
-| 04 | Prompt Governance | active |
-| 05 | Duplicate Prompt Guard | active |
-| 06 | Core Protection | active |
-| 07 | Runtime Intervention | active |
-| 08 | Audit Log Model | active |
+## 4. Workspace activity record
 
-Full definitions: `protocol/` or https://framework.janusgovernance.org/protocol/
+| Date | Session summary | Decision or authorization reference |
+| --- | --- | --- |
+| [YYYY-MM-DD] | [what happened] | [reference] |
 
----
+## 5. Default workspace scope
 
-## 3. Operating Rules for AI Agents
+Project logic belongs in `dev/`. Runtime examples live in `runtimes/`. Use `core/` as a read-only reference and `protocol/` as local guidance. Scope for any write comes from the current authorization.
 
-1. **Evidence first.** Collect and present evidence before proposing any action.
-2. **No action without authorization.** Wait for explicit human approval.
-3. **Record decisions.** Every authorized action must produce a `HUMAN_DECISION` event.
-4. **Do not touch** files or folders outside the declared scope unless explicitly authorized.
-5. **Surface omissions.** If something expected did not happen, report it as E−. Do not silently skip.
+## 6. Demo files and governance records
 
----
-
-## 4. Governance Log
-
-Append entries here after significant sessions.
-
-| Date | Session summary | Key decisions |
-|---|---|---|
-| [YYYY-MM-DD] | [what happened] | [what was authorized] |
-
----
-
-## 5. Active Scope
-
-**In scope:**
-- `dev/`
-- `runtimes/`
-
-**Out of scope (read-only):**
-- `core/` — references Janus Core, do not redefine
-- `protocol/` — stubs only, canonical authority at framework.janusgovernance.org
-
----
-
-## 6. Evidence File
-
-Append-only runtime log:
-`runtimes/python/janus/janus_events.jsonl`
-
-Do not delete or modify this file. Append only.
+`.janus-demo/` contains local, ignored example runs. Each run creates separate case files and preserves previous runs. Apply the append-only requirements in [Core §4](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md#4-invariants) to the actual systems of record defined by the project profile.

@@ -1,12 +1,5 @@
-# rfcs/
+# Workspace RFC drafts
 
-Local RFC drafts for this workspace.
+Use this folder for workspace-specific proposals. Name each draft `XXXX-short-title.md`.
 
-Canonical RFCs (0001–0008): https://framework.janusgovernance.org/rfcs/
-
----
-
-Use this folder to draft workspace-specific governance proposals
-before submitting them upstream to janus-governance-core.
-
-Naming convention: `XXXX-short-title.md`
+The [Core v0.2 RFC index](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/rfcs/index.md) records the status of the upstream RFCs. Drafts are informative. Normative authority follows [Core §2](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md#2-scope).

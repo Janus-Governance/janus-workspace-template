@@ -1,78 +1,56 @@
-"""
-Janus Python SDK — minimal stub for workspace template.
-Full SDK: https://framework.janusgovernance.org
-"""
+"""JSONL helpers for the Template's Python simulation."""
 
+from datetime import datetime, timezone
 import json
-import os
-from datetime import datetime
+from pathlib import Path
 
-_EVENTS_FILE = os.path.join(os.path.dirname(__file__), "janus_events.jsonl")
-_EXPECTED_EVENTS = []
+_EVENTS_FILE = Path(__file__).with_name("janus_events.jsonl")
 
 
-def trace(name, payload=None):
-    """Append a trace event with optional payload."""
-    event = {
-        "type": "trace",
-        "name": name,
-        "payload": payload,
-        "ts": datetime.utcnow().isoformat() + "Z"
-    }
-    with open(_EVENTS_FILE, "a", encoding="utf-8") as f:
-        f.write(json.dumps(event) + "\n")
+def _append(event, events_file):
+    event["simulated"] = True
+    event["ts"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    with Path(events_file).open("a", encoding="utf-8") as log:
+        log.write(json.dumps(event) + "\n")
 
 
-def expect(name):
-    """Register an expected event (E+ candidate)."""
-    _EXPECTED_EVENTS.append(name)
-    event = {
-        "type": "expect",
-        "name": name,
-        "ts": datetime.utcnow().isoformat() + "Z"
-    }
-    with open(_EVENTS_FILE, "a", encoding="utf-8") as f:
-        f.write(json.dumps(event) + "\n")
+def trace(name, payload=None, *, events_file=_EVENTS_FILE):
+    """Append an observed name to a simulation file."""
+    _append({"type": "trace", "name": name, "payload": payload}, events_file)
 
 
-def evaluate():
-    """Compare recorded events against expected. Print E+ / E-."""
+def expect(name, *, events_file=_EVENTS_FILE):
+    """Append an expected name to a simulation file."""
+    _append({"type": "expect", "name": name}, events_file)
+
+
+def evaluate(*, events_file=_EVENTS_FILE):
+    """Print the names observed and missing in one simulation file."""
     events = set()
     expected = set()
-    if os.path.exists(_EVENTS_FILE):
-        with open(_EVENTS_FILE, "r", encoding="utf-8") as f:
-            for line in f:
-                try:
-                    evt = json.loads(line)
-                    if evt.get("type") == "trace":
-                        events.add(evt["name"])
-                    if evt.get("type") == "expect":
-                        expected.add(evt["name"])
-                except Exception:
-                    pass
+    path = Path(events_file)
+    if path.exists():
+        with path.open(encoding="utf-8") as log:
+            for number, line in enumerate(log, start=1):
+                event = json.loads(line)
+                if not isinstance(event, dict):
+                    raise ValueError(f"{path}:{number}: expected a JSON object")
+                if event.get("type") == "trace":
+                    events.add(event["name"])
+                elif event.get("type") == "expect":
+                    expected.add(event["name"])
+
     found = events & expected
     missing = expected - events
     print(f"E+: {sorted(found)}")
     print(f"E-: {sorted(missing)}")
-    if missing:
-        with open(_EVENTS_FILE, "a", encoding="utf-8") as f:
-            for name in sorted(missing):
-                f.write(json.dumps({
-                    "type": "governance",
-                    "name": "OMISSION_DETECTED",
-                    "expected": name,
-                    "ts": datetime.utcnow().isoformat() + "Z"
-                }) + "\n")
+    for name in sorted(missing):
+        _append({"type": "governance", "name": "OMISSION_DETECTED", "expected": name}, path)
 
 
-def human_decision(decision, rationale):
-    """Write a HUMAN_DECISION governance event."""
-    event = {
-        "type": "governance",
-        "name": "HUMAN_DECISION",
-        "decision": decision,
-        "rationale": rationale,
-        "ts": datetime.utcnow().isoformat() + "Z"
-    }
-    with open(_EVENTS_FILE, "a", encoding="utf-8") as f:
-        f.write(json.dumps(event) + "\n")
+def human_decision(decision, rationale, *, events_file=_EVENTS_FILE):
+    """Append a simulated decision row."""
+    _append(
+        {"type": "governance", "name": "HUMAN_DECISION", "decision": decision, "rationale": rationale},
+        events_file,
+    )

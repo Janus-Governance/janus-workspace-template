@@ -1,15 +1,5 @@
 # Protocol 05 — Duplicate Prompt Guard
 
-**Status:** stub  
-**Ref:** https://framework.janusgovernance.org/protocol/duplicate-prompt-guard
+[Framework v0.2.0 guidance](https://github.com/Janus-Governance/janus-framework-stack/blob/janus-framework-v0.2.0/protocol/duplicate-prompt-guard.md)
 
----
-
-## Principle
-
-Duplicate prompts produce non-deterministic outputs.  
-The system must detect and block re-submission of identical prompts without re-authorization.
-
-## Required events
-
-- `DUPLICATE_DETECTED` — logged when a prompt ID is reused without new authorization
+Check the prompt ID against recorded instructions and execution evidence before repeating an operation. Apply the original return contract when the prior execution is complete. For a partial prior execution, document the observed state and confirm the scope of any continuation.
