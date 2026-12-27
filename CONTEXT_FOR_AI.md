@@ -3,7 +3,7 @@
 This file provides governance context for AI-assisted work in this workspace. Fill in the project fields and identify the applicable profile before handling actual governance records.
 
 - Normative specification is [Core Lite v0.2 Stable](https://github.com/Janus-Governance/janus-governance-core/blob/janus-core-lite-v0.2.0/core/lite/JANUS_CORE_LITE_v0.2.md), tag `janus-core-lite-v0.2.0`.
-- Operational guidance is [Janus Framework v0.2.0](https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0), tag `janus-framework-v0.2.0`. See the [Framework protocols](https://github.com/Janus-Governance/janus-framework-stack/blob/janus-framework-v0.2.0/protocol/README.md).
+- Operational guidance is [Janus Framework v0.2.0](https://github.com/Janus-Governance/janus-framework-stack/releases/tag/janus-framework-v0.2.0), tag `janus-framework-v0.2.0`. The [workspace protocol index](protocol/README.md) links directly to each upstream reference.
 
 ## 1. Workspace identity
 

@@ -1,6 +1,5 @@
 """Run two independent JSONL simulations from a Template checkout."""
 
-import os
 from pathlib import Path
 import tempfile
 
@@ -16,12 +15,12 @@ def main():
     case_one = run_directory / "case-1.jsonl"
     case_two = run_directory / "case-2.jsonl"
 
-    print("[CASE 1 — Happy path]")
+    print("[CASE 1 - Happy path]")
     janus.expect("step_a", events_file=case_one)
     janus.trace("step_a", events_file=case_one)
     janus.evaluate(events_file=case_one)
 
-    print("\n[CASE 2 — Governance gap]")
+    print("\n[CASE 2 - Governance gap]")
     janus.expect("step_b", events_file=case_two)
     janus.evaluate(events_file=case_two)
     print("Simulated OMISSION_DETECTED written to demo JSONL.")
@@ -31,7 +30,7 @@ def main():
         events_file=case_two,
     )
     print("Simulated HUMAN_DECISION written to demo JSONL.")
-    print(f"Demo files: {os.path.relpath(run_directory)}")
+    print(f"Demo files: {run_directory.relative_to(output_root.parent).as_posix()}")
 
 
 if __name__ == "__main__":
